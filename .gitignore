@@ -1,0 +1,7 @@
+# 백업 파일 제외
+*.bak
+*.tmp
+
+# macOS 시스템 파일
+.DS_Store
+Thumbs.db
