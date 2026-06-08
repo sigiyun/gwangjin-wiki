@@ -772,6 +772,13 @@
             sigLink.innerHTML = '<i data-lucide="pen-line" style="width: 16px; height: 16px;"></i> <span>✍️ 시민 연대 서명 및 명부</span>';
             sidebarMenu.appendChild(sigLink);
 
+            const gongmunLink = document.createElement("a");
+            gongmunLink.className = "nav-item";
+            gongmunLink.href = "./공문생성기.html";
+            gongmunLink.target = "_blank";
+            gongmunLink.innerHTML = '<i data-lucide="mail" style="width: 16px; height: 16px;"></i> <span>✉️ 공문·이메일·문자 생성기</span>';
+            sidebarMenu.appendChild(gongmunLink);
+
             lucide.createIcons();
         }
 
