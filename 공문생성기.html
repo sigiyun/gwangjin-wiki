@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>준법건축 시민연대 [광진구 전용] - 공문 & 정책제안서 이메일/문자 생성기</title>
+    
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --accent-teal: #0d9488;
+            --accent-emerald: #059669;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --gradient-accent: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            --gradient-blue: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+            --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Header Styling */
+        header {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-logo .icon-wrapper {
+            background: var(--gradient-accent);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .header-logo h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(120deg, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-logo span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            letter-spacing: 0.05em;
+        }
+
+        .header-info {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-info div {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Container Layout */
+        .app-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            height: calc(100vh - 81px);
+        }
+
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+        }
+
+        /* [NEW] Mobile Responsive Style (header height, size & logo wrap fix) */
+        @media (max-width: 768px) {
+            header {
+                padding: 0.65rem 1rem;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .header-logo {
+                gap: 0.5rem;
+            }
+            .header-logo .icon-wrapper {
+                width: 32px;
+                height: 32px;
+                border-radius: var(--radius-sm);
+            }
+            .header-logo .icon-wrapper svg {
+                width: 16px;
+                height: 16px;
+            }
+            .header-logo h1 {
+                font-size: 0.95rem;
+                white-space: nowrap;
+            }
+            /* Hide the sub-span and details to save massive vertical space on mobile */
+            .header-logo span {
+                display: none;
+            }
+            .header-info {
+                display: none;
+            }
+            .preview-area {
+                padding: 1rem;
+                gap: 1.25rem;
+            }
+        }
+
+        /* Sidebar Panel (Inputs) */
+        .sidebar {
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background: rgba(30, 41, 59, 0.3);
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: var(--text-primary);
+            background: var(--gradient-accent);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+        }
+
+        /* Form Controls */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .form-control {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            outline: none;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+            padding-right: 2rem;
+        }
+
+        .highlight-card {
+            background: rgba(6, 182, 212, 0.03);
+            border: 1px dashed rgba(6, 182, 212, 0.2);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-top: 0.5rem;
+        }
+
+        /* Preview Panel */
+        .preview-area {
+            padding: 2rem;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 41, 59, 0.15) 0%, transparent 90%);
+        }
+
+        @media (max-width: 1200px) {
+            .preview-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-premium);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.4);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Output text areas */
+        .output-subject-wrapper {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .output-subject {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+
+        .output-text-area {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            width: 100%;
+            height: 480px;
+            resize: none;
+            outline: none;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+
+        .output-text-area:focus {
+            border-color: var(--accent-teal);
+        }
+
+        /* Buttons & Actions */
+        .btn-action-group {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--text-primary);
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.2);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-icon-only {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-icon-only:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Phone frame for SMS */
+        .phone-frame {
+            background: #0b0f19;
+            border: 10px solid #1f293d;
+            border-radius: 36px;
+            padding: 1rem 0.75rem 1.5rem 0.75rem;
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 9 / 18;
+            box-shadow: var(--shadow-premium), inset 0 0 10px rgba(0,0,0,0.8);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        /* Speaker notch */
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 12px;
+            background: #1f293d;
+            border-radius: 9999px;
+            z-index: 10;
+        }
+
+        .phone-header {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 0.5rem 0 0.25rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .phone-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .sms-bubble {
+            background: #2563eb;
+            color: var(--text-primary);
+            border-radius: 18px 18px 2px 18px;
+            padding: 0.85rem 1rem;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            max-width: 90%;
+            align-self: flex-end;
+            word-break: break-all;
+            white-space: pre-wrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            font-family: inherit;
+        }
+
+        .sms-counter-badge {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            align-self: flex-end;
+            margin-right: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .sms-info-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        /* Toast Popup notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(13, 148, 136, 0.95);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 25px rgba(13, 148, 136, 0.4);
+            opacity: 0;
+            z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Dynamic Field Display */
+        .dynamic-field-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+    
+        /* [NEW] Mail Selection Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: #1e293b;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 520px;
+            box-shadow: var(--shadow-premium), 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-overlay.show .modal-card {
+            transform: scale(1);
+        }
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.6);
+        }
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .modal-close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            line-height: 1;
+        }
+        .modal-close-btn:hover {
+            color: var(--text-primary);
+        }
+        .modal-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .modal-desc {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        .modal-options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .modal-option-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition-smooth);
+        }
+        .modal-option-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: var(--accent-teal);
+            transform: translateY(-2px);
+        }
+        .modal-option-card.recommended {
+            border: 2px solid var(--accent-teal);
+            background: rgba(13, 148, 136, 0.05);
+        }
+        .modal-option-card.recommended:hover {
+            background: rgba(13, 148, 136, 0.1);
+        }
+        .option-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+        }
+        .option-info {
+            flex: 1;
+        }
+        .option-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .badge-recommended {
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--gradient-accent);
+            color: var(--text-primary);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .option-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+            line-height: 1.4;
+        }
+</style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-logo">
+            <div class="icon-wrapper">
+                <i data-lucide="scale" style="color: var(--text-primary);"></i>
+            </div>
+            <div>
+                <h1>준법건축 시민연대 (광진구 전용)</h1>
+            </div>
+            <span style="background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.3); color: #ef4444;">광진구 전용</span>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <a href="index.html" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                <i data-lucide="globe" size="14"></i>
+                <span>전국 공통 생성기 가기</span>
+            </a>
+        </div>
+</header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            
+            <!-- tab menu -->
+            <div class="form-group">
+                <div class="sidebar-section-title">
+                    <i data-lucide="file-text" size="16"></i>
+                    <span>발송 문서 템플릿 선택</span>
+                </div>
+                <div class="tab-menu">
+                    <button class="tab-btn active" onclick="switchTemplate('petition')" id="btn-petition">
+                        <i data-lucide="landmark" size="16"></i>
+                        <span>국회의원/부처 정책제안서</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTemplate('mayor')" id="btn-mayor">
+                        <i data-lucide="building-2" size="16"></i>
+                        <span>지자체장(구청장) 공문</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTemplate('councilor')" id="btn-councilor">
+                        <i data-lucide="award" size="16"></i>
+                        <span>지방의원(시/구의원) 공문</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Common Inputs -->
+            <div class="form-group">
+                <div class="sidebar-section-title">
+                    <i data-lucide="sliders" size="16"></i>
+                    <span>공통 변수 설정</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>지방자치단체명 <span class="required">*</span></label>
+                    <input type="text" id="common-district" class="form-control" value="서울특별시 광진구" oninput="syncCommonInputs()">
+                </div>
+
+                <div class="form-group">
+                    <label>성명 <span class="required">*</span></label>
+                    <input type="text" id="common-leader" class="form-control" value="성명" oninput="syncCommonInputs()">
+                </div>
+
+                <div class="form-group">
+                    <label>연락처 <span class="required">*</span></label>
+                    <input type="text" id="common-contact" class="form-control" value="연락처" oninput="syncCommonInputs()">
+                </div>
+
+                <div class="form-group">
+                    <label>수신자(타겟) 이메일 <span class="required">*</span></label>
+                    <input type="text" id="target-email" class="form-control" value="" placeholder="자동 선택 또는 직접 입력" oninput="state.target_email = this.value; renderAll();">
+                </div>
+            </div>
+
+            <!-- 법령 충돌 8대 쟁점 중 강조 선택 -->
+            <div class="form-group">
+                <div class="sidebar-section-title">
+                    <i data-lucide="alert-triangle" size="16" style="color: var(--accent-cyan)"></i>
+                    <span>핵심 법령 충돌 강조 포인트</span>
+                </div>
+                <div class="form-group">
+                    <label>문서/문자에 강조할 쟁점 추가</label>
+                    <select id="law-conflict" class="form-control" onchange="renderAll()">
+                        <option value="none">-- 강조 포인트 선택 안 함 --</option>
+                        <option value="tax" selected>충돌 6: 지방세법 실질과세 vs 공부상 불법규제</option>
+                        <option value="rent">충돌 7: 임차인 점유권으로 인한 원상복구 이행불능</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Dynamic Inputs depending on templates -->
+            <div class="dynamic-field-section" id="dynamic-inputs">
+                <!-- Will be loaded dynamically -->
+            </div>
+
+        </aside>
+
+        <!-- Preview & Output Area -->
+        <main class="preview-area">
+            
+            <!-- Left Card: Email Generation -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i data-lucide="mail" style="color: var(--accent-teal)"></i>
+                        <span>이메일 전송용 (제목 & 본문)</span>
+                    </div>
+                    <div class="btn-action-group">
+                        <button class="btn btn-secondary" onclick="sendMailDirectly()">
+                            <i data-lucide="send" size="14"></i>
+                            <span>메일앱 실행</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>이메일 제목</label>
+                        <div class="output-subject-wrapper">
+                            <span class="output-subject" id="email-subject-view">제목 미리보기</span>
+                            <button class="btn-icon-only" onclick="copyText('email-subject-view', '이메일 제목')" title="제목 복사">
+                                <i data-lucide="copy" size="16"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label>이메일 본문</label>
+                            <button class="btn btn-primary btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;" onclick="copyText('email-body-view', '이메일 본문')">
+                                <i data-lucide="copy" size="12"></i>
+                                <span>본문 전체 복사</span>
+                            </button>
+                        </div>
+                        <textarea class="output-text-area" id="email-body-view" readonly></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Card: SMS/LMS Mobile Frame -->
+            <section class="card" style="background: rgba(30, 41, 59, 0.2);">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i data-lucide="smartphone" style="color: var(--accent-cyan)"></i>
+                        <span>모바일 문자메시지 (SMS/LMS)</span>
+                    </div>
+                    <button class="btn-icon-only" onclick="copyText('sms-bubble-content', '문자 메시지')" title="문자 복사">
+                        <i data-lucide="copy" size="16"></i>
+                    </button>
+                </div>
+                <div class="card-body" style="justify-content: center; align-items: center; padding: 2rem 1.25rem;">
+                    
+                    <!-- Phone Mockup -->
+                    <div class="phone-frame">
+                        <div class="phone-header">
+                            <span id="phone-receiver-header">수신인</span>
+                        </div>
+                        <div class="phone-body">
+                            <div class="sms-bubble" id="sms-bubble-content">
+                                SMS 로딩 실패
+                            </div>
+                            <span class="sms-counter-badge" id="sms-byte-counter">0 / 2000 Byte</span>
+                        </div>
+                    </div>
+
+                    <div class="sms-info-text">
+                        <span>LMS(장문 메시지) 포맷으로 최적화되었습니다.<br>위 복사 버튼을 눌러 카카오톡이나 문자 발송기에 그대로 붙여넣으실 수 있습니다.</span>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div class="toast" id="toast-notif">
+        <i data-lucide="check-circle" size="16"></i>
+        <span id="toast-message">클립보드에 성공적으로 복사되었습니다!</span>
+    </div>
+
+    <script>
+        let currentTemplate = 'petition';
+
+        const state = {
+            // common variables
+            district: "서울 광진구",
+            leader_name: "성명",
+            contact: "연락처",
+            target_email: "532jhlee@gmail.com",
+            
+            // petition dynamic (정책제안서)
+            petition_receiver: "이정헌",
+            petition_count: "55",
+            petition_mp_or_minister: "국회의원",
+            petition_date: "2026. 05. 25",
+
+            // mayor dynamic
+            mayor_role: "sitting", // "sitting" or "candidate"
+            mayor_name: "김경호",
+            mayor_title: "구청장",
+            mayor_serial: "0501",
+            mayor_deadline: "2026년 6월 15일",
+
+            // councilor dynamic
+            councilor_role: "sitting", // "sitting" or "candidate"
+            councilor_name: "고양석",
+            councilor_title: "구의원",
+            councilor_serial: "0501",
+            councilor_deadline: "2026년 6월 15일"
+        };
+
+        // DOM dynamic loading
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Set header date to current local date
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const formattedToday = `${yyyy}. ${mm}. ${dd}`;
+            document.getElementById('header-date').innerText = formattedToday;
+
+            // Load initial dynamic forms
+            switchTemplate('petition');
+        });
+
+        
+        function selectGwangjinMP(val) {
+            if (!val) return;
+            const select = document.getElementById('gwangjin-mp-select');
+            const opt = select.options[select.selectedIndex];
+            const email = opt.getAttribute('data-email');
+            
+            state.petition_receiver = val;
+            state.target_email = email;
+            
+            const inputName = document.getElementById('pet-receiver');
+            if (inputName) inputName.value = val;
+            
+            const inputEmail = document.getElementById('target-email');
+            if (inputEmail) inputEmail.value = email;
+            
+            renderAll();
+        }
+
+        function selectGwangjinMayor(val) {
+            if (!val) return;
+            const select = document.getElementById('gwangjin-mayor-select');
+            const opt = select.options[select.selectedIndex];
+            const role = opt.getAttribute('data-role');
+            const email = opt.getAttribute('data-email');
+            const phone = opt.getAttribute('data-phone');
+            
+            state.mayor_name = val;
+            state.mayor_role = 'sitting';
+            state.mayor_title = '구청장님';
+            state.target_email = email;
+
+            const inputName = document.getElementById('mayor-name');
+            if (inputName) inputName.value = val;
+
+            const inputEmail = document.getElementById('target-email');
+            if (inputEmail) inputEmail.value = email;
+            
+            renderAll();
+        }
+
+        function selectGwangjinCouncilor(val) {
+            if (!val) return;
+            const select = document.getElementById('gwangjin-councilor-select');
+            const opt = select.options[select.selectedIndex];
+            const role = opt.getAttribute('data-role');
+            const title = opt.getAttribute('data-title');
+            const email = opt.getAttribute('data-email');
+            
+            state.councilor_name = val;
+            state.councilor_role = 'sitting';
+            state.councilor_title = title;
+            state.target_email = email;
+
+            const inputName = document.getElementById('councilor-name');
+            if (inputName) inputName.value = val;
+
+            const inputEmail = document.getElementById('target-email');
+            if (inputEmail) inputEmail.value = email;
+            
+            renderAll();
+        }
+
+        function syncCommonInputs() {
+            state.district = document.getElementById('common-district').value;
+            state.leader_name = document.getElementById('common-leader').value;
+            state.contact = document.getElementById('common-contact').value;
+            state.target_email = document.getElementById('target-email').value;
+
+            renderAll();
+        }
+
+        function switchTemplate(templateName) {
+            currentTemplate = templateName;
+            
+            // Update active tabs styling
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if(templateName === 'petition') document.getElementById('btn-petition').classList.add('active');
+            if(templateName === 'mayor') document.getElementById('btn-mayor').classList.add('active');
+            if(templateName === 'councilor') document.getElementById('btn-councilor').classList.add('active');
+
+            // Render Dynamic Input Area in Sidebar
+            const dynamicArea = document.getElementById('dynamic-inputs');
+            
+                        if (templateName === 'petition') {
+                dynamicArea.innerHTML = `
+                    <div class="sidebar-section-title">
+                        <i data-lucide="user-check" size="16" style="color: var(--accent-teal)"></i>
+                        <span>광진구 국회의원 신속 선택</span>
+                    </div>
+                    <div class="form-group">
+                        <label>광진구 국회의원 선택</label>
+                        <select id="gwangjin-mp-select" class="form-control" onchange="selectGwangjinMP(this.value)">
+                            <option value="">-- 국회의원 선택 --</option>
+                            <option value="고민정" data-email="kominjung21@gmail.com" ${state.petition_receiver === '고민정' ? 'selected' : ''}>고민정 국회의원 (광진구 을)</option>
+                            <option value="이정헌" data-email="532jhlee@gmail.com" ${state.petition_receiver === '이정헌' ? 'selected' : ''}>이정헌 국회의원 (광진구 갑)</option>
+                        </select>
+                    </div>
+                    <div class="sidebar-section-title" style="margin-top: 1rem;">
+                        <i data-lucide="edit-3" size="16" style="color: var(--accent-teal)"></i>
+                        <span>정책제안서 전용 변수</span>
+                    </div>
+                    <div class="form-group">
+                        <label>수신 국회의원/장관 성명 <span class="required">*</span></label>
+                        <input type="text" id="pet-receiver" class="form-control" value="${state.petition_receiver}" oninput="updateDynamic('petition_receiver', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>대표 수신자 칭호</label>
+                        <select id="pet-title" class="form-control" onchange="updateDynamic('petition_mp_or_minister', this.value)">
+                            <option value="국회의원님" ${state.petition_mp_or_minister === '국회의원님' ? 'selected' : ''}>국회의원님</option>
+                            <option value="장관님" ${state.petition_mp_or_minister === '장관님' ? 'selected' : ''}>장관님</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>동참 제안인 수 (명) <span class="required">*</span></label>
+                        <input type="number" id="pet-count" class="form-control" value="55" oninput="updateDynamic('petition_count', this.value)">
+                    </div>
+                `;
+            } else if (templateName === 'mayor') {
+                dynamicArea.innerHTML = `
+                    <div class="sidebar-section-title">
+                        <i data-lucide="user-check" size="16" style="color: var(--accent-teal)"></i>
+                        <span>광진구 지자체장(구청장) 선택</span>
+                    </div>
+                    <div class="form-group">
+                        <label>광진구청장 선택</label>
+                        <select id="gwangjin-mayor-select" class="form-control" onchange="selectGwangjinMayor(this.value)">
+                            <option value="">-- 구청장 선택 --</option>
+                            <option value="김경호" data-role="sitting" data-email="gwangjin59@naver.com" data-phone="010-5266-9609" ${state.mayor_name === '김경호' ? 'selected' : ''}>김경호 (광진구청장 재선 / 국민의힘 ✓당선)</option>
+                        </select>
+                    </div>
+                    <div class="sidebar-section-title" style="margin-top: 1rem;">
+                        <i data-lucide="edit-3" size="16" style="color: var(--accent-teal)"></i>
+                        <span>지자체장 공문 전용 변수</span>
+                    </div>
+                    <div class="form-group">
+                        <label>지자체장 성명 <span class="required">*</span></label>
+                        <input type="text" id="mayor-name" class="form-control" value="${state.mayor_name}" oninput="updateDynamic('mayor_name', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>공문 일련번호 <span class="required">*</span></label>
+                        <input type="text" id="mayor-serial" class="form-control" value="${state.mayor_serial}" oninput="updateDynamic('mayor_serial', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>정책 검토 답변 기한 <span class="required">*</span></label>
+                        <input type="text" id="mayor-deadline" class="form-control" value="${state.mayor_deadline}" oninput="updateDynamic('mayor_deadline', this.value)">
+                    </div>
+                `;
+            } else if (templateName === 'councilor') {
+                dynamicArea.innerHTML = `
+                    <div class="sidebar-section-title">
+                        <i data-lucide="user-check" size="16" style="color: var(--accent-teal)"></i>
+                        <span>제10대 광진구 의원(18인) 신속 선택</span>
+                    </div>
+                    <div style="font-size: 0.72rem; color: #10b981; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); border-radius: 6px; padding: 0.4rem 0.7rem; margin-bottom: 0.5rem;">
+                        ✓ 2026.6.3 선거 당선자 명단 반영 — 민주당 8석 / 국힘 6석 (여소야대)
+                    </div>
+                    <div class="form-group">
+                        <label>광진구 의원 선택</label>
+                        <select id="gwangjin-councilor-select" class="form-control" onchange="selectGwangjinCouncilor(this.value)">
+                            <option value="">-- 지방의원 선택 --</option>
+                            <!-- 서울시의원 (광진구) -->
+                            <option value="김회근" data-role="sitting" data-title="시의원님" data-email="hgap3233@naver.com" ${state.councilor_name === '김회근' ? 'selected' : ''}>김회근 (시의원 / 더불어민주당, 제1선거구)</option>
+                            <option value="최두호" data-role="sitting" data-title="시의원님" data-email="wondu@naver.com" ${state.councilor_name === '최두호' ? 'selected' : ''}>최두호 (시의원 / 더불어민주당, 제2선거구)</option>
+                            <option value="김영옥" data-role="sitting" data-title="시의원님" data-email="oki1422@naver.com" ${state.councilor_name === '김영옥' ? 'selected' : ''}>김영옥 (시의원 / 국민의힘, 제3선거구)</option>
+                            <option value="전은혜" data-role="sitting" data-title="시의원님" data-email="kttdy@hanmail.net" ${state.councilor_name === '전은혜' ? 'selected' : ''}>전은혜 (시의원 / 국민의힘, 제4선거구)</option>
+                            <!-- 광진구의원 - 가선거구 -->
+                            <option value="장지은" data-role="sitting" data-title="구의원님" data-email="jangjieun@naver.com" ${state.councilor_name === '장지은' ? 'selected' : ''}>장지은 (구의원 / 더불어민주당, 가선거구)</option>
+                            <option value="강일" data-role="sitting" data-title="구의원님" data-email="kangil@naver.com" ${state.councilor_name === '강일' ? 'selected' : ''}>강일 (구의원 / 더불어민주당, 가선거구)</option>
+                            <option value="최동수" data-role="sitting" data-title="구의원님" data-email="dongsoo@naver.com" ${state.councilor_name === '최동수' ? 'selected' : ''}>최동수 (구의원 / 국민의힘, 가선거구)</option>
+                            <!-- 광진구의원 - 나선거구 -->
+                            <option value="유지훈" data-role="sitting" data-title="구의원님" data-email="jihoon@naver.com" ${state.councilor_name === '유지훈' ? 'selected' : ''}>유지훈 (구의원 / 더불어민주당, 나선거구)</option>
+                            <option value="고양석" data-role="sitting" data-title="구의원님" data-email="ys0496@naver.com" ${state.councilor_name === '고양석' ? 'selected' : ''}>고양석 (구의원 / 더불어민주당, 나선거구)</option>
+                            <option value="신진호" data-role="sitting" data-title="구의원님" data-email="shinjinho@naver.com" ${state.councilor_name === '신진호' ? 'selected' : ''}>신진호 (구의원 / 국민의힘, 나선거구)</option>
+                            <!-- 광진구의원 - 다선거구 -->
+                            <option value="이동길" data-role="sitting" data-title="구의원님" data-email="donggil@naver.com" ${state.councilor_name === '이동길' ? 'selected' : ''}>이동길 (구의원 / 더불어민주당, 다선거구)</option>
+                            <option value="고상순" data-role="sitting" data-title="구의원님" data-email="sangsoon@naver.com" ${state.councilor_name === '고상순' ? 'selected' : ''}>고상순 (구의원 / 국민의힘, 다선거구)</option>
+                            <option value="김강산" data-role="sitting" data-title="구의원님" data-email="sunny6136@naver.com" ${state.councilor_name === '김강산' ? 'selected' : ''}>김강산 (구의원 / 국민의힘, 다선거구)</option>
+                            <!-- 광진구의원 - 라선거구 -->
+                            <option value="최규철" data-role="sitting" data-title="구의원님" data-email="gyucheol@naver.com" ${state.councilor_name === '최규철' ? 'selected' : ''}>최규철 (구의원 / 더불어민주당, 라선거구)</option>
+                            <option value="서민우" data-role="sitting" data-title="구의원님" data-email="minwoo@naver.com" ${state.councilor_name === '서민우' ? 'selected' : ''}>서민우 (구의원 / 더불어민주당, 라선거구)</option>
+                            <option value="최상규" data-role="sitting" data-title="구의원님" data-email="sanggyu@naver.com" ${state.councilor_name === '최상규' ? 'selected' : ''}>최상규 (구의원 / 국민의힘, 라선거구)</option>
+                            <!-- 광진구의원 - 비례대표 -->
+                            <option value="김은희" data-role="sitting" data-title="구의원님" data-email="eunhee@naver.com" ${state.councilor_name === '김은희' ? 'selected' : ''}>김은희 (구의원 / 더불어민주당, 비례대표)</option>
+                            <option value="유승연" data-role="sitting" data-title="구의원님" data-email="seungyeon@naver.com" ${state.councilor_name === '유승연' ? 'selected' : ''}>유승연 (구의원 / 국민의힘, 비례대표)</option>
+                        </select>
+                    </div>
+                    <div class="sidebar-section-title" style="margin-top: 1rem;">
+                        <i data-lucide="edit-3" size="16" style="color: var(--accent-teal)"></i>
+                        <span>지방의원 공문 전용 변수</span>
+                    </div>
+                    <div class="form-group">
+                        <label>지방의원 성명 <span class="required">*</span></label>
+                        <input type="text" id="councilor-name" class="form-control" value="${state.councilor_name}" oninput="updateDynamic('councilor_name', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>공문 일련번호 <span class="required">*</span></label>
+                        <input type="text" id="councilor-serial" class="form-control" value="${state.councilor_serial}" oninput="updateDynamic('councilor_serial', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>입법 검토 답변 기한 <span class="required">*</span></label>
+                        <input type="text" id="councilor-deadline" class="form-control" value="${state.councilor_deadline}" oninput="updateDynamic('councilor_deadline', this.value)">
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+            renderAll();
+        }
+
+        function updateDynamic(key, value) {
+            state[key] = value;
+            if (key === 'mayor_role' || key === 'councilor_role') {
+                if (key === 'mayor_role') {
+                    if (value === 'candidate') {
+                        state.mayor_title = '후보자님';
+                    } else {
+                        state.mayor_title = '구청장님';
+                    }
+                }
+                if (key === 'councilor_role') {
+                    if (value === 'candidate') {
+                        state.councilor_title = '후보자님';
+                    } else {
+                        state.councilor_title = '구의원님';
+                    }
+                }
+                switchTemplate(currentTemplate);
+            } else {
+                renderAll();
+            }
+        }
+
+        // Get conflict emphasis text
+        function getConflictSection() {
+            const val = document.getElementById('law-conflict').value;
+            if (val === 'tax') {
+                return `**[특별 보완 사항 - 지방세법과 건축법의 이중잣대 충돌 및 신의성실 원칙 위반]**
+   - 귀청(세무부서)에서는 지방세법 제17조(실질과세 원칙) 및 제106조에 의거하여 본 건축물의 사실상 현황을 주거용으로 완벽히 공인하고 매년 '주택분 재산세'를 정당하게 징수하고 있습니다.
+   - 그러나 한편(건축부서)에서는 공부상 규제를 들이밀어 이를 '상가 무단 용도변경'으로 간주하여 매년 가혹한 이행강제금을 중복 부과하고 있습니다.
+   - 이는 국가가 선행 처분으로 인정한 사실관계를 전면 부정하여 벌금을 물리는 꼴로, 행정법상의 핵심 원칙인 **'금반언(禁反言)의 원칙' 및 '신의성실의 원칙'**에 완전히 정면으로 위배되는 자기모순적 이중 과세 행정입니다. 재산세 징수 대상 주택에 대한 이행강제금은 양성화 완료 시까지 즉시 유예되어야 마땅합니다.`;
+            } else if (val === 'rent') {
+                return `**[특별 보완 사항 - 민법·주임법상 점유권과 건축법 시정명령의 법리적 이행불능 충돌]**
+   - 건축법 제79조에 따라 시정명령 및 원상복구를 하려 해도, 사법상 관계인 **민법 제623조(임대인의 의무)** 및 **주택임대차보호법 제4조**에 의거하여 임차인의 동의나 퇴거 없이는 무단 진입 및 파손이 원천적으로 불가능합니다.
+   - 이를 무시하고 강제 철거를 진행할 시 임대인은 **형법 제319조(주거침입죄) 및 제366조(재물손괴죄)**의 범죄자가 되어 사법 단죄를 받게 되는 진퇴양난의 외통수에 걸려 있습니다.
+   - 따라서 임대인과 임차인 간의 점유권 충돌이 발생하는 동안은 법률상·사실상 명백한 **'이행불능의 상태'**가 성립하며, 이행불능 상태에서의 시정의무 해태는 이행강제금의 징수 요건을 결여한 위법 행위이므로 즉각 부과를 정지하거나 유예해야 합니다.`;
+            } else if (val === 'sewer') {
+                return `**[특별 보완 사항 - 하수도법 정화조 의무와 건축과 위반대장 규제의 칸막이 행정 충돌]**
+   - 하수도법 및 지자체 오수발생량 산정 고시에 의거하여 용도변경에 따른 정화조 개선 공사나 정화조 증설을 하려고 신청해도, 건축과에서는 위반건축물이라는 낙인을 이유로 굴착 허가 및 하수도 개보수 신고 접수를 기계적으로 반려하고 있습니다.
+   - 이는 공공위생 및 환경오염 방지라는 하수도법상의 공익적 개선 공사마저 부처 간 행정 칸막이로 차단하는 모순된 행정 자해 행위입니다.
+   - 안전 및 공중 위생을 해치는 엇박자 행정을 혁파하여, 환경 보수를 위한 인프라 공사 등은 위반 여부와 상관없이 즉각 신고를 수리하고 공사를 허용해야 합니다.`;
+            }
+            return '';
+        }
+
+        // Get conflict text for SMS
+        function getConflictSMS(prefix = '') {
+            const val = document.getElementById('law-conflict').value;
+            if (val === 'tax') {
+                return `${prefix}▶지방세법 실질과세로 '주택분 재산세'를 합법 징수하면서, 건축행정적으로는 '불법 상가'라며 이행강제금을 때리는 이중잣대(행정법상 금반언/신의성실 원칙 위반) 모순을 즉각 중단하고 구제해 주십시오!`;
+            } else if (val === 'rent') {
+                return `${prefix}▶임차인 점유권 보장으로 원상복구 강행 시 형법상 주거침입·재물손괴 범죄자가 되는 이행불능 상황(임대차 존속 시 시정명령 이행불능 유예 의무)을 즉각 해소하여 주십시오!`;
+            } else if (val === 'sewer') {
+                return `${prefix}▶정화조를 증설·보수하려 해도 위반건축물이라는 이유로 공사 굴착 허가 자체를 차단하여 하수오물 처리를 막는 자해적 칸막이 행정(하수도법 엇박자)을 즉시 혁파해 주십시오!`;
+            }
+            return '';
+        }
+
+        // Main Rendering Logic
+        function renderAll() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+
+            if (currentTemplate === 'petition') {
+                renderPetition(year, month, day);
+            } else if (currentTemplate === 'mayor') {
+                renderMayor(year, month, day);
+            } else if (currentTemplate === 'councilor') {
+                renderCouncilor(year, month, day);
+            }
+
+            // Calculate SMS Byte length
+            calculateSMSBytes();
+            if (document.getElementById('target-email')) {
+                document.getElementById('target-email').value = state.target_email || "";
+            }
+        }
+
+        // 1. Render Petition (국회의원 정책제안서)
+                        function renderPetition(year, month, day) {
+            const receiver = state.petition_receiver || "[국회의원/장관]";
+            const title = state.petition_mp_or_minister || "국회의원";
+            const count = state.petition_count || "0";
+            
+            const district = state.district || "[지자체명]";
+            const leader = state.leader_name || "[지부장 이름]";
+            const contact = state.contact || "[연락처]";
+
+            const conflictText = getConflictSection();
+            const conflictSMS = getConflictSMS('\n');
+
+            const isLeeJungHun = (receiver === "이정헌" || receiver === "이정현");
+
+            let subject = "";
+            let body = "";
+            let smsBody = "";
+
+            // Helper strings to avoid nested newlines in templates
+            const conflictPart = conflictText ? "\n" + conflictText + "\n" : "";
+            
+            if (isLeeJungHun) {
+                // Customized text for MP Lee Jung-hun (who representative-sponsored the bill)
+                subject = `[지지 및 청원] 이정헌 의원님의 특정건축물 양성화 특별법 대표 발의에 대한 적극적 지지 및 조속 시행 요청`;
+                
+                body = `[정책제안 및 감사 결의서]
+
+수 신 : 이정헌 국회의원님 (서울 광진구갑) 귀하
+참 조 : 의원실 정책공약 및 입법 담당자
+발 신 : 준법건축 시민연대 ${district} 지부 회원 일동
+         (대표 발송인 : 지부장 ${leader} 외 ${count}명)
+연락처 : ${contact}
+
+제 목 : [지지 및 청원] 특정건축물 정리 특별조치법안(양성화 특별법) 대표 발의에 대한 전폭적 지지 및 후속 행정 조치 건의
+
+존경하는 이정헌 국회의원님,
+
+1. 먼저, 우리 광진구 지역 사회와 전국의 수많은 소규모 주거용 위반건축물 실소유자 및 임차인들의 고통을 보듬고, 서민 주거 안정과 재산권 보호를 위해 '특정건축물 정리에 관한 특별조치법안'을 대표 발의하여 본회의 통과를 이끌어 주신 것에 대해 머리 숙여 깊은 감사를 드립니다. 의원님의 민생 행보와 탁월한 입법 성과에 광진구 구민들은 뜨거운 격려와 찬사를 보냅니다.
+
+2. 위반건축물이라는 굴레로 인해 대출 제한, 거래 단절, 그리고 매년 반복되는 감당할 수 없는 이행강제금 부과 등으로 주거 불안에 떨던 수많은 서민 실소유자들과 전세사기 피해자들에게 의원님이 대표 발의하신 이 특별법은 한줄기 구원의 빛이 되었습니다.
+
+3. 의원님이 열어주신 소중한 양성화의 길을 바탕으로, 이 특별법이 성공적으로 안착하고 실질적인 서민 구제 성과를 거두기 위해 아래와 같은 후속 모니터링과 상위 행정적 지원 조치를 건의드립니다.
+
+--- 아 래 ---
+
+가. 특별법 시행 효력 기간의 충분한 보장 및 모니터링
+   - 특별법상 신청 기간이 18개월로 한시적인 만큼, 실제로 생업에 바쁜 서민들이 설계 도서 작성 및 구비 서류 준비 시기를 놓치지 않도록 국회 차원에서 '특정건축물 지원센터'의 조기 개설과 지자체별 밀착 홍보 과정을 지속적으로 감독 및 독려해 주시길 요청드립니다.
+
+나. 지방자치단체(광진구청 및 서울시) 조례 위임 범위의 최대 적용 지원
+   - 본 특별법은 단독주택의 양성화 연면적 기준을 165㎡ 이하로 규정하면서도 지자체 조례에 따라 최대 330㎡까지 그 범위를 넓힐 수 있도록 위임하고 있습니다.
+   - 광진구청 및 서울시의회에서 조례 개정 시, 특별법의 취지를 살려 적용 대상을 법정 최대한도(단독주택 연면적 330㎡)로 적용할 수 있도록 광진구갑 국회의원으로서 지역의회와 구청장 측에 전폭적인 유권해석과 신속한 조례 반영을 주도하고 힘을 실어주시기 바랍니다.
+
+다. 주차장법 및 소방기준 등 현실적인 조례 완화 공조
+   - 실제 위반건축물 소유자들이 사용승인을 받으려 할 때 가장 큰 난관이 되는 '부설주차장 추가 설치 의무' 및 '소방 안전 기준' 등 지자체 조례로 완화가 가능한 항목들이 사문화되지 않고 유연하게 집행되도록 서울시의회 및 광진구의회와의 긴밀한 정책 공조를 부탁드립니다.
+${conflictPart}
+4. 존경하는 이정헌 의원님, 의원님이 뿌리내려 주신 소중한 민생 입법의 씨앗이 광진구에서 전폭적인 행정 유권해석과 유연한 조례 적용으로 꽃을 피울 수 있도록 저희 시민연대도 함께 발걸음을 맞출 것입니다. 모쪼록 위반건축물 실소유자들의 절박한 눈물을 완전히 닦아주실 때까지 끝까지 선봉에서 지휘해 주시기를 간절히 간청 드립니다.
+
+${year}년 ${month}월 ${day}일
+
+공동 발송인 : 준법건축 시민연대 ${district} 
+지부장 ${leader} 및 회원 일동 (${count}명)`;
+
+                smsBody = `[이정헌 의원님 감사/청원]
+안녕하십니까, 이정헌 의원님. 광진구 시민연대 지부장 ${leader}입니다.
+서민 주거 안정을 위한 '위반건축물 양성화 특별법' 대표 발의에 깊이 감사드립니다!
+이 특별법이 광진구청 조례 개정을 통해 최대 범위(단독주택 330㎡ 등)로 전폭 적용되도록 상위 차원의 강력한 지원을 청원드립니다.${conflictSMS}
+이메일로 송부해 드린 상세 지지/청원 공문을 꼭 검토해 주시길 부탁드립니다.
+연락처: ${contact}`;
+
+            } else {
+                // Standard policy proposal text for other MPs / Ministers
+                subject = `[정책제안] 살기 좋은 주거 안심 보장 위반건축물 특정건축물 양성화 특별법 조속 통과 요청`;
+                
+                body = `[정 책 제 안 서]
+
+수 신 : ${receiver} ${title} 귀하
+참 조 : 보좌관 및 정책 입법 담당자
+발 신 : 준법건축 시민연대 ${district} 지부 회원 일동
+         (대표 발송인 : 지부장 ${leader} 외 ${count}명)
+연락처 : ${contact}
+
+제 목 : [정책제안] 살기 좋은 주거 안심 보장을 위한 위반건축물 특정건축물 양성화 특별법 조속 통과 및 입법 완화 건의
+
+존경하는 ${receiver} ${title},
+
+1. 국민의 목소리에 귀 기울여 주시고 민생 안정과 주거 안녕을 위해 노고가 많으신 ${receiver} ${title}의 노고와 헌신에 깊은 경의를 표합니다.
+
+2. 저희 준법건축 시민연대 ${district} 지부 소속 회원들은 평생 성실히 일궈온 주거용 주택이 위반건축물로 지정되어 매년 과중한 이행강제금 부과와 불법 건축물 낙인에 고통받고 있는 생계형 서민 실소유자 및 임차인 일동입니다.
+
+3. 지난 2026년 5월 7일, 국회 본회의를 통과한 특정건축물 정리에 관한 특별조치법(일명 양성화 특별법)을 대표 발의해 서민들의 눈물을 닦아주고 계신 행보에 깊이 공감하고 지지를 표하는 바입니다.
+
+4. 다만 현행법상 일률적인 단속 기준과 이행강제금 제도의 한계로 인해, '생계형 빌라'나 '소규모 서민 주택'에 거주하는 대다수 구민들은 이행강제금 폭탄으로 인해 생존권과 주거권의 벼랑 끝에 몰려 있습니다. 이에 시민연대는 전국 지부 회원들과 연대하여 아래와 같은 실질적인 입법적 완화 및 제도 정비를 요청드립니다.
+
+--- 아 래 ---
+
+가. 특별조치 유효기간(18개월)의 최소 3년 이상 대폭 연장
+   - 특별법 시행에 따른 건축위원회 심의, 설계 도서 작성 및 행정 처리 소요 시간을 감안할 때 현행 18개월은 너무 짧습니다.
+   - 정보 취약계층인 고령 서민들과 임차인들의 혼선을 막고 충분한 양성화 혜택이 돌아갈 수 있도록 특별법 유효기간을 최소 3년(36개월) 이상 연장하는 법안 개정을 요청드립니다.
+
+나. 다가구 및 다세대 주택(공동주택)의 완화 기준 대폭 확대
+   - 다세대 주택(전용면적 85㎡ 이하)과 다가구 주택의 지자체 조례 위임 범위를 법정 한도 내에서 최대한 확대해 적용될 수 있도록 행정안전부 및 국토교통부를 향한 상위 차원의 감사와 권고를 진행해 주시기 바랍니다.
+
+다. 실거주 1주택 서민에 대한 영구적 이행강제금 감면 법제화
+   - 양성화 혜택에서 탈락되거나 구조상 물리적인 완화가 불가능한 생계형 실거주 1주택 서민들에 대해서는 행정 처분 유예 및 이행강제금의 영구적 감면(최소 80% 이상) 조항 신설을 입법해 주실 것을 간곡히 요청드립니다.
+${conflictPart}
+5. 존경하는 ${receiver} ${title}, 수십만 위반건축물 서민 구민들의 눈물을 닦아주고, 이들이 합법적인 제도권 내에서 안심하고 거주할 수 있도록 적극적인 정책 검토와 법적 지원을 부탁드립니다. 저희 ${district} 지부 회원 일동은 의원님의 주거 안심 행보를 적극 지지하고 응원할 것이며, 앞으로의 신속한 의정 활동 및 정책 추진 과정을 간곡히 지켜보며 기대하겠습니다.
+
+${year}년 ${month}월 ${day}일
+
+공동 발송인 : 준법건축 시민연대 ${district} 
+지부장 ${leader} 및 회원 일동 (${count}명)`;
+
+                smsBody = `[주거안심 정책제안]
+안녕하세요, ${receiver} ${title}. 위반건축물 해결을 위한 시민연대의 지부장 ${leader}입니다.
+국회 위반건축물 특별조치법의 신속한 시행(효력 18개월 -> 최소 3년 연장)과 실효성 확보를 위해 힘써 주시기를 확고히 제안 드립니다.${conflictSMS}
+구체적인 정책제안서 내용(이메일 발송 완료)을 검토해 주시길 간청 드립니다.
+지부연락처: ${contact}`;
+            }
+
+            document.getElementById('email-subject-view').innerText = subject;
+            document.getElementById('email-body-view').value = body;
+
+            // Handle SMS Receiver display
+            if (state.petition_receiver === "김경호") {
+                document.getElementById('phone-receiver-header').innerText = `김경호 구청장 (010-5266-9609)`;
+            } else {
+                document.getElementById('phone-receiver-header').innerText = `${receiver} ${title}`;
+            }
+
+            document.getElementById('sms-bubble-content').innerText = smsBody;
+        }
+
+
+        function renderMayor(year, month, day) {
+            const isSitting = (state.mayor_role !== 'candidate');
+            const receiver = state.mayor_name || (isSitting ? "[구청장/시장 성명]" : "[후보자 성명]");
+            const title = state.mayor_title || (isSitting ? "구청장님" : "후보자님");
+            const serial = state.mayor_serial || "05";
+            const deadline = state.mayor_deadline || "2026년 6월 15일";
+            
+            const district = state.district || "[지방자치단체명]";
+            const leader = state.leader_name || "[지부장 이름]";
+            const contact = state.contact || "[연락처]";
+
+            const conflictText = getConflictSection();
+
+            let subject = "";
+            let body = "";
+            let smsBody = "";
+
+            if (isSitting) {
+                // SITTING MAYOR
+                subject = `[정책제안] 실효성 있는 위반건축물 양성화를 위한 ${district} 건축 조례 및 주차장 조례 개정과 전폭적 행정 적용 요청의 건`;
+                
+                body = `[공 문]
+
+수  신 : ${district}장 ${receiver} 귀하
+참  조 : 비서실장 및 도시건축과(또는 주거정비과) 조례담당 주무관
+발  신 : 준법건축 바른관리 시민연대 ${district} 지부
+전  화 : ${contact} (지부장 ${leader})
+
+문서번호 : 준법시민 제2026-${serial}호
+발신일자 : ${year}. ${month}. ${day}
+제    목 : [정책제안] 실효성 있는 위반건축물 양성화를 위한 ${district} 건축 조례 및 주차장 조례 개정과 전폭적 행정 적용 요청의 건
+
+안녕하십니까. 
+
+1. ${district}의 발전과 주민의 복리 증진을 위해 헌신하시는 ${receiver} ${title}의 건승을 기원합니다.
+
+2. 본 연대는 준법 건축 문화를 선도하고 지자체 행정을 지원·감시하는 시민단체로서, 위반 건축물 소유주들의 생존권 보장과 실거주 생계형 서민 구제를 위해 올바른 건축 행정 정착에 앞장서고 있습니다.
+
+3. 지난 2026년 5월 7일, 국회는 대대적인 민생 안정 대책으로 「특정건축물 정리에 관한 특별조치법」 (이하 특별법)을 전격 통과시켰습니다. 그러나 본 특별법의 실효성을 담보하기 위해서는 지방자치단체 차원의 조례 개정 및 행정 지원이 필수적인 선행 과제입니다.
+
+4. 이에 본 연대는 지자체장의 행정 권한으로 즉각 추진이 가능한 아래의 정책 과제를 제안하오니 적극적으로 채택하여 조속히 시행해 주실 것을 요청합니다.
+
+--- 다 음 ---
+
+가. 특정건축물 부설주차장 설치 비용(준설 대체 부담금) 전액 면제 또는 감면 (주차장 조례 개정)
+   - 특별법 제7조제3항("조례로 정하는 바에 따라 부설주차장의 설치의무를 완화하거나 면제할 수 있다")을 적극 인용하여, ${district} 주차장 조례를 개정함으로써 추가 설치 의무 및 갈음 비용을 전액 면제(또는 90% 이상 감면)하여 실질적인 양성화를 열어주십시오.
+
+나. 이행강제금의 법정 최고 수준 감면(75%) 적용 (건축 조례 개정)
+   - 건축법 시행령 제115조의4에 근거하여 ${district} 건축 조례를 전격 개정해 주십시오. 생계형 실소유자 및 실거주 매수인, 생계형 위반, 시공사 기망 피해 등을 감경 사유로 조례에 폭넓게 추가하고 감경 비율을 법정 최고 수준인 75%로 명문화해 주십시오.
+
+다. ${district} '특정건축물지원센터' 조속한 설립 및 설계비 예산 지원
+   - 특별법 제5조에 의거하여 ${district} 특정건축물지원센터를 즉각 설치하고, 관내 건축안전특별회계 재원을 투입하여 서민 소유주들의 설계 도서 작성 비용을 전액 또는 일부 지원해 주십시오.
+
+라. 앞으로 개정될 조례의 폭넓고 전폭적인 행정 적용
+   - 의회에서 개정될 조례의 감경 및 완화 규정이 관내 위반건축물 소유주들에게 실질적인 구제가 되기 위해서는 행정 부서의 강력한 집행 의지가 필수적입니다.
+   - 따라서 ${district}은 향후 개정될 건축 조례 및 주차장 조례를 적용함에 있어서, 지나치게 소극적이거나 엄격한 행정 해석을 지양하고 입법 취지에 부합하도록 **앞으로 개정될 조례의 폭넓고 전폭적인 적용 및 전향적 유권해석**을 행정 부서에 강력히 지시해 주실 것을 요청합니다. 이를 통해 단 한 가구의 억울한 서민도 구제 대상에서 누락되지 않도록 적극 행정을 구현해 주십시오.
+${conflictText ? '\n' + conflictText + '\n' : ''}
+5. 본 연대가 제안하는 민생 정책은 지역 내 수만 명에 달하는 위반건축주, 임차인의 생존권이 걸린 최우선 현안입니다. ${title}께서 본 제안을 적극 수용하여 행정 발의로 조례 개정을 이끌어 주신다면, 적극적 협력과 아낌없는 지지를 보낼 것입니다.
+
+6. 본 정책 제안에 대한 수용 여부 및 구체적인 추진 의견을 ${deadline}까지 서면으로 성실히 회신해 주실 것을 정중히 요청합니다.
+
+첨부파일 : 1. 국회 통과 특정건축물 정리에 관한 특별조치법안(대안) 1부.
+            2. 건축법 시행령 제115조의4(이행강제금의 감경) 개정 조항 1부.  끝.
+
+${year}년 ${month}월 ${day}일
+
+준법건축 바른관리 시민연대 ${district} 지부 (인)`;
+
+                const conflictSMS = getConflictSMS('\n');
+                smsBody = `[준법시민연대 정책제안]
+안녕하십니까, ${receiver} ${title}. 준법건축 시민연대 지부장 ${leader}입니다.
+지난 5월 7일 국회 통과된 특별법의 실효적 주민 구제를 위해, ${district} 건축 조례(최고율 75% 감경) 및 주차장 조례 개정과 함께, **앞으로 개정될 조례의 폭넓고 전폭적인 적용**을 행정에 적극 요청드립니다.${conflictSMS}
+상세 공문을 송부드렸사오니 ${deadline}까지 긍정적 회신을 요청드립니다.
+연락처: ${contact}`;
+            } else {
+                // CANDIDATE MAYOR
+                subject = `[정책제안] 실효성 있는 위반건축물 양성화를 위한 ${district} 건축 조례 및 주차장 조례 개정 선거공약 채택 요청의 건`;
+                
+                body = `[공 문]
+
+수  신 : ${district}장 후보자 ${receiver} 귀하
+참  조 : 선거캠프 정책공약 담당자
+발  신 : 준법건축 바른관리 시민연대 ${district} 지부
+전  화 : ${contact} (지부장 ${leader})
+
+문서번호 : 준법시민 제2026-${serial}호
+발신일자 : ${year}. ${month}. ${day}
+제    목 : [정책제안] 실효성 있는 위반건축물 양성화를 위한 ${district} 건축 조례 및 주차장 조례 개정 선거공약 채택 요청의 건
+
+안녕하십니까. 
+
+1. 지역 사회의 발전과 주민의 복리 증진을 위해 선거 운동에 전념하시는 ${receiver} 후보자님의 필승과 건승을 기원합니다.
+
+2. 본 연대는 준법 건축 문화를 선도하고 지자체 행정을 지원·감시하는 시민단체로서, 위반 건축물 소유주들의 생존권 보장과 실거주 생계형 서민 구제를 위해 현장 중심에서 발로 뛰며 활동하고 있습니다.
+
+3. 지난 2026년 5월 7일, 국회는 대대적인 민생 안정 대책으로 「특정건축물 정리에 관한 특별조치법」 (이하 특별법)을 전격 통과시켰습니다. 그러나 본 특별법의 실효성을 담보하고 서민 구제를 온전히 완수하기 위해서는 지자체의 적극적인 조례 개정이 필수적입니다.
+
+4. 이에 본 연대는 지역 내 수많은 위반건축주와 그 가족들의 간절한 염원을 담아, 당선 이후 추진할 아래의 정책 과제를 제안하오니 선거 공약으로 수용해 주실 것을 요청합니다.
+
+--- 다 음 ---
+
+가. 특정건축물 부설주차장 설치 비용(준설 대체 부담금) 전액 면제 또는 감면 (주차장 조례 개정)
+   - 특별법 제7조제3항을 적극 인용하여, 추가 주차장 확보가 불가능한 영세 서민들을 위해 주차장 조례를 개정함으로써 추가 설치 의무 및 갈음 비용을 전액 면제(또는 90% 이상 감면)하는 공약을 약속해 주십시오.
+
+나. 이행강제금의 법정 최고 수준 감면(75%) 적용 (건축 조례 개정)
+   - 건축법 시행령 제115조의4에 근거하여 생계형 실소유자 및 실거주 매수인, 생계형 위반 등을 감경 사유로 조례에 폭넓게 추가하고 감경 비율을 법정 최고 수준인 75%로 명문화하는 규정 개정을 공약으로 채택해 주십시오.
+
+다. ${district} '특정건축물지원센터' 조속한 설립 및 설계비 예산 지원
+   - 특별법 제5조에 의거하여 당선 즉시 특정건축물지원센터를 설치하고, 설계 도서 작성 비용을 전액 또는 일부 지원하는 민생 안정을 약속해 주십시오.
+
+라. 앞으로 개정될 조례의 폭넓고 전폭적인 행정 적용 공약
+   - 향후 당선 이후 개정될 건축 조례 및 주차장 조례의 감경/완화 규정이 실효성을 발휘하려면 행정 부서의 집행 의지가 필요합니다.
+   - 따라서 당선 시, **앞으로 개정될 조례가 현장에 폭넓고 전폭적으로 적용**될 수 있도록 전향적이고 적극적인 유권해석 행정을 펼칠 것을 지역 주민들께 공약으로 채택해 주십시오.
+${conflictText ? '\n' + conflictText + '\n' : ''}
+5. 본 연대가 제안하는 민생 정책은 지역 내 수만 명에 달하는 위반건축주, 임차인들의 생존권이 걸린 최우선 민생 현안입니다. 후보자님께서 본 제안을 적극 수용하여 공약으로 약속해 주신다면, 지부 회원들과 소유주 가족 일동은 적극적인 지지와 성원을 보낼 것입니다.
+
+6. 본 정책 제안에 대한 수용 여부 및 공약 채택 의견을 ${deadline}까지 서면으로 성실히 회신해 주실 것을 정중히 요청합니다.
+
+첨부파일 : 1. 국회 통과 특정건축물 정리에 관한 특별조치법안(대안) 1부.
+            2. 건축법 시행령 제115조의4(이행강제금의 감경) 개정 조항 1부.  끝.
+
+${year}년 ${month}월 ${day}일
+
+준법건축 바른관리 시민연대 ${district} 지부 (인)`;
+
+                const conflictSMS = getConflictSMS('\n');
+                smsBody = `[준법시민연대 공약제안]
+안녕하십니까, ${receiver} 후보자님. 준법건축 시민연대 지부장 ${leader}입니다.
+국회를 통과한 특별법의 서민 구제를 위해, ${district} 주차장 면제 및 이행강제금 최고율 75% 감면 조례 개정과 **앞으로 개정될 조례의 폭넓고 전폭적인 행정 적용**을 선거 공약으로 채택해 주시길 제안합니다.${conflictSMS}
+상세 공문을 송부드렸사오니 서면 회신 및 긍정적 검토 부탁드립니다.
+연락처: ${contact}`;
+            }
+
+            document.getElementById('email-subject-view').innerText = subject;
+            document.getElementById('email-body-view').value = body;
+            
+
+            // SMS content
+            if (state.mayor_name === "김경호") {
+                document.getElementById('phone-receiver-header').innerText = `김경호 구청장 (010-5266-9609)`;
+            } else {
+                document.getElementById('phone-receiver-header').innerText = `${receiver} ${title}`;
+            }
+
+            document.getElementById('sms-bubble-content').innerText = smsBody;
+        }
+
+        // 3. Render Councilor Document (지방의원 공문)
+        function renderCouncilor(year, month, day) {
+            const isSitting = (state.councilor_role !== 'candidate');
+            const receiver = state.councilor_name || (isSitting ? "[의원 성명]" : "[후보자 성명]");
+            const title = state.councilor_title || (isSitting ? "구의원님" : "후보자님");
+            const serial = state.councilor_serial || "08";
+            const deadline = state.councilor_deadline || "2026년 6월 15일";
+            
+            const district = state.district || "[지방자치단체명]";
+            const leader = state.leader_name || "[지부장 이름]";
+            const contact = state.contact || "[연락처]";
+
+            const conflictText = getConflictSection();
+
+            let subject = "";
+            let body = "";
+            let smsBody = "";
+
+            if (isSitting) {
+                // SITTING COUNCILOR
+                subject = `[입법제안] 서민 생존권 및 재산권 보호를 위한 ${district} 건축 조례 및 주차장 조례 개정안 공동 발의 요청의 건`;
+                
+                body = `[공 문]
+
+수  신 : ${district}의회 ${receiver} ${title} 귀하
+참  조 : ${receiver} 의원실 정책보좌관 및 입법 조사관
+발  신 : 준법건축 바른관리 시민연대 ${district} 지부
+전  화 : ${contact} (지부장 ${leader})
+
+문서번호 : 준법시민 제2026-${serial}호
+발신일자 : ${year}. ${month}. ${day}
+제    목 : [입법제안] 서민 생존권 및 재산권 보호를 위한 ${district} 건축 조례 및 주차장 조례 개정안 공동 발의 및 입법 협조 요청의 건
+
+안녕하십니까.
+
+1. 지역 사회의 발전과 주민의 대변자로서 민의를 입법 활동에 반영하기 위해 헌신하시는 ${receiver} ${title}의 노고에 깊은 경의를 표합니다.
+
+2. 본 연대는 준법 건축 문화 정착을 돕고 억울한 사정의 위반 건축물 소유주들의 목소리를 대변하는 시민단체입니다. 관내에는 시공사 기망 피해, 실거주 목적의 주택 매매 등으로 고통받는 생계형 중서민 실소유주들이 매년 부과되는 가혹한 이행강제금의 고통 속에 생존권을 위협받고 있습니다.
+
+3. 이러한 민생 경제의 아픔을 치유하고자 지난 5월 7일 국회는 여·야 합의로 「특정건축물 정리에 관한 특별조치법」 (이하 특별법)을 본회의에서 통과시켰습니다. 그러나 상위법이 위임한 핵심 완화 혜택은 지방의회가 직접 조례를 개정해야만 주민들이 실질적인 혜택을 볼 수 있도록 규정되어 있습니다.
+
+4. 이에 본 연대는 지자체 의원의 입법 전권을 빌려, 아래 두 가지 핵심 조례의 개정안을 입법 제안하오니 의원 발의(공동 발의)를 주도해 주시고 본회의 통과에 적극 협조해 주실 것을 강력히 요청합니다.
+
+--- 다 음 ---
+
+가. ${district} 주차장 설치 및 관리 조례 개정 (부설주차장 설치의무 면제 및 부담금 감면)
+   - 특별법 제7조제3항을 근거로 삼아, 추가 주차 공간 형성이 불가능한 노후 주택가 밀집지를 위해 추가 부설주차장 설치 의무를 전액 면제하고 부담금 또한 전액 면제 또는 90% 이상 감면하는 조항을 신설해 주십시오.
+
+나. ${district} 건축 조례 개정 (이행강제금 감경 사유 확대 및 최고율 75% 감면 적용)
+   - 생계형 실소유자 및 실거주 매수인, 시공업자 기망 피해 등을 건축 조례상 감경 대상 사유에 명문화하여 신설하고, 이행강제금 감경 비율을 상위법령상 허용되는 법정 최고 한도인 75% 감면(원래 금액의 25%만 부과)으로 명문화해 주십시오.
+
+다. 단독주택 양성화 대상 범위의 최대 허용 (건축 조례 개정)
+   - 특별법이 조례로 위임한 단독주택 양성화 대상 면적을 연면적 330제곱미터 이하로 최대 적용하여 구제 사각지대에 놓인 다가구 소유주들을 폭넓게 포용해 주십시오.
+${conflictText ? '\n' + conflictText + '\n' : ''}
+5. 의원님께서 대변하셔야 할 지역 주민 수천 세대의 눈물이 이 조례 개정안의 발의와 통과에 달려 있습니다. 민생 경제를 살리고 서민의 억울한 재산상 피해를 구제하는 의정 활동의 이정표로서, 본 개정안을 공동 입법 발의해 주시길 제안드립니다.
+
+6. 본 입법 제안에 대한 의원님의 소중한 동참 여부를 ${deadline}까지 회신해 주시면 감사하겠습니다. 빠른 시일 내에 의원실을 직접 방문하여 상세 사안을 보고드릴 수 있도록 면담 일정 조율을 부탁드립니다.
+
+첨부파일 : 1. ${district} 건축 조례 개정안 기초 초안 1부.
+            2. ${district} 주차장 조례 개정안 기초 초안 1부.  끝.
+
+${year}년 ${month}월 ${day}일
+
+준법건축 바른관리 시민연대 ${district} 지부 (인)`;
+
+                const conflictSMS = getConflictSMS('\n');
+                smsBody = `[준법시민연대 입법제안]
+안녕하십니까, ${receiver} ${title}. 준법건축 시민연대 지부장 ${leader}입니다.
+국회를 통과한 특정건축물 특별법의 서민 구제를 위해, ${district} 주차장 설치 의무 면제 및 건축 조례(이행강제금 최고율 75% 감경) 개정 조례안의 의원 공동 발의 요청을 드립니다.${conflictSMS}
+상세 공문을 송부드렸사오니 ${deadline}까지 공동 발의 협조 회신을 간곡히 제안합니다.
+연락처: ${contact}`;
+            } else {
+                // CANDIDATE COUNCILOR
+                subject = `[정책제안] 실효성 있는 위반 건축 양성화를 위한 ${district} 의회 조례 개정 공약 채택 요청의 건`;
+                
+                body = `[공 문]
+
+수  신 : 시·군·구 의원 후보자 ${receiver} 귀하
+참  조 : ${receiver} 후보 캠프 정책공약 담당자
+발  신 : 준법건축 바른관리 시민연대 ${district} 지부
+전  화 : ${contact} (지부장 ${leader})
+
+문서번호 : 준법시민 제2026-${serial}호
+발신일자 : ${year}. ${month}. ${day}
+제    목 : [정책제안] 실효성 있는 위반건축물 양성화를 위한 ${district} 건축 조례 및 주차장 조례 개정 선거공약 채택 요청의 건
+
+안녕하십니까.
+
+1. 지역 사회의 발전과 주민의 민의 수렴을 위해 선거 활동에 헌신하시는 ${receiver} 후보자님의 필승과 건승을 기원합니다.
+
+2. 본 연대는 준법 건축 문화 정착을 돕고 억울한 사정의 위반 건축물 소유주들의 목소리를 대변하는 시민단체입니다. 관내에는 시공사 기망 피해, 실거주 목적의 주택 매매 등으로 고통받는 생계형 중서민 실소유주들이 매년 부과되는 가혹한 이행강제금의 고통 속에 생존권을 위협받고 있습니다.
+
+3. 이러한 민생 경제의 아픔을 치유하고자 지난 5월 7일 국회는 여·야 합의로 「특정건축물 정리에 관한 특별조치법」 (이하 특별법)을 본회의에서 통과시켰습니다. 그러나 상위법이 위임한 핵심 완화 혜택은 지방의회가 직접 조례를 개정해야만 주민들이 실질적인 혜택을 볼 수 있도록 규정되어 있습니다.
+
+4. 이에 본 연대는 지자체 의원의 입법 권리를 빌려, 아래 두 가지 핵심 조례의 개정안을 당선 이후 추진할 선거 공약으로 제안하오니 공약 채택에 적극 협조해 주실 것을 강력히 요청합니다.
+
+--- 다 음 ---
+
+가. ${district} 주차장 설치 및 관리 조례 개정 (부설주차장 설치의무 면제 및 부담금 감면)
+   - 특별법 제7조제3항을 근거로 삼아, 추가 주차 공간 형성이 불가능한 노후 주택가 밀집지를 위해 추가 부설주차장 설치 의무를 전액 면제하고 부담금 또한 전액 면제 또는 90% 이상 감면하는 조례 개정을 약속해 주십시오.
+
+나. ${district} 건축 조례 개정 (이행강제금 감경 사유 확대 및 최고율 75% 감면 적용)
+   - 생계형 실소유자 및 실거주 매수인, 시공업자 기망 피해 등을 건축 조례상 감경 대상 사유에 명문화하여 신설하고, 이행강제금 감경 비율을 상위법령상 허용되는 법정 최고 한도인 75% 감면(원래 금액의 25%만 부과)으로 개정하는 것을 약속해 주십시오.
+
+다. 단독주택 양성화 대상 범위의 최대 허용 (건축 조례 개정)
+   - 특별법이 조례로 위임한 단독주택 양성화 대상 면적을 연면적 330제곱미터 이하로 최대 적용하여 구제 사각지대에 놓인 다가구 소유주들을 폭넓게 포용하는 공약을 개정안에 담아주십시오.
+${conflictText ? '\n' + conflictText + '\n' : ''}
+5. 후보자님께서 대변하셔야 할 지역 주민 수천 세대의 눈물이 이 조례 개정안의 발의와 통과에 달려 있습니다. 민생 경제를 살리고 서민의 억울한 재산상 피해를 구제하는 의정 활동의 공약으로서, 본 개정안을 선거 공약으로 공동 입법 발의해 주실 것을 제안드립니다.
+
+6. 본 입법 제안에 대한 후보자님의 공약 채택 및 동참 여부를 ${deadline}까지 회신해 주시면 감사하겠습니다. 빠른 시일 내에 후보 캠프를 직접 방문하여 상세 사안을 보고드릴 수 있도록 면담 일정 조율을 부탁드립니다.
+
+첨부파일 : 1. ${district} 건축 조례 개정안 기초 초안 1부.
+            2. ${district} 주차장 조례 개정안 기초 초안 1부.  끝.
+
+${year}년 ${month}월 ${day}일
+
+준법건축 바른관리 시민연대 ${district} 지부 (인)`;
+
+                const conflictSMS = getConflictSMS('\n');
+                smsBody = `[준법시민연대 공약제안]
+안녕하십니까, ${receiver} 후보자님. 준법건축 시민연대 지부장 ${leader}입니다.
+국회를 통과한 특정건축물 특별법의 서민 구제를 위해, ${district} 주차장 면제 및 이행강제금 최고율 75% 감면 조례 개정을 선거 공약으로 수용해 주시길 제안합니다.${conflictSMS}
+상세 공문을 송부드렸사오니 ${deadline}까지 긍정적 검토 및 회신 부탁드립니다.
+연락처: ${contact}`;
+            }
+
+            document.getElementById('email-subject-view').innerText = subject;
+            document.getElementById('email-body-view').value = body;
+            
+
+            // SMS content
+            if (state.mayor_name === "김경호") {
+                document.getElementById('phone-receiver-header').innerText = `김경호 구청장 (010-5266-9609)`;
+            } else {
+                document.getElementById('phone-receiver-header').innerText = `${receiver} ${title}`;
+            }
+
+            document.getElementById('sms-bubble-content').innerText = smsBody;
+        }
+
+        // Clipboard Copying mechanism with Toast Alert
+        function copyText(elementId, label) {
+            const el = document.getElementById(elementId);
+            let textToCopy = '';
+            
+            if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
+                textToCopy = el.value;
+            } else {
+                textToCopy = el.innerText;
+            }
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`${label}이(가) 클립보드에 복사되었습니다!`);
+            }).catch(err => {
+                // Fallback copy
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`${label}이(가) 클립보드에 복사되었습니다!`);
+                } catch (e) {
+                    showToast("복사 실패. 브라우저 보안 설정을 확인하세요.");
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // SMS length check (assuming 2 bytes for Korean characters)
+        function calculateSMSBytes() {
+            const text = document.getElementById('sms-bubble-content').innerText;
+            let bytes = 0;
+            for (let i = 0; i < text.length; i++) {
+                const code = text.charCodeAt(i);
+                if (code > 127) {
+                    bytes += 2; // Korean, special characters
+                } else {
+                    bytes += 1; // English, numbers, spaces
+                }
+            }
+            
+            const badge = document.getElementById('sms-byte-counter');
+            badge.innerText = `${bytes} / 2000 Byte`;
+            if(bytes > 2000) {
+                badge.style.color = '#ef4444';
+            } else {
+                badge.style.color = 'var(--text-secondary)';
+            }
+        }
+
+        // Direct email action (mailto link)
+        // Direct email action (opens selection modal to prevent Gmail 400 URL length error!)
+        function sendMailDirectly() {
+            const modal = document.getElementById('mail-modal');
+            if (modal) {
+                modal.classList.add('show');
+                // Re-initialize icons inside modal
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            } else {
+                sendMailViaMailto();
+            }
+        }
+
+        function closeMailModal() {
+            const modal = document.getElementById('mail-modal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        // Close modal when clicking outside of modal-card
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('mail-modal');
+            if (e.target === modal) {
+                closeMailModal();
+            }
+        });
+
+        // 1. Send via Mailto (PC default client)
+        function sendMailViaMailto() {
+            closeMailModal();
+            const subject = encodeURIComponent(document.getElementById('email-subject-view').innerText);
+            const body = encodeURIComponent(document.getElementById('email-body-view').value);
+            const email = state.target_email || "";
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+
+        // 2. Send via Webmail (Gmail or Naver)
+        function sendMailViaWeb(type) {
+            closeMailModal();
+            
+            // First, copy the body automatically to make pasting seamless!
+            const bodyText = document.getElementById('email-body-view').value;
+            const subjectText = document.getElementById('email-subject-view').innerText;
+            const email = state.target_email || "";
+            
+            navigator.clipboard.writeText(bodyText).then(() => {
+                showToast("본문이 클립보드에 복사되었습니다! 메일 창에 붙여넣기(Ctrl+V) 하세요.");
+                
+                // Construct Web Compose URLs (without body to prevent 400 Bad Request URL length error!)
+                let url = "";
+                if (type === 'gmail') {
+                    const su = encodeURIComponent(subjectText);
+                    url = `https://mail.google.com/mail/u/0/?view=cm&fs=1&to=${email}&su=${su}`;
+                } else if (type === 'naver') {
+                    const su = encodeURIComponent(subjectText);
+                    url = `https://mail.naver.com/write/?to=${email}&subject=${su}`;
+                }
+                
+                if (url) {
+                    setTimeout(() => {
+                        window.open(url, '_blank');
+                    }, 1000);
+                }
+            }).catch(err => {
+                console.error("Clipboard copy failed:", err);
+                // Fallback even if clipboard copy fails
+                let url = "";
+                if (type === 'gmail') {
+                    url = `https://mail.google.com/mail/u/0/?view=cm&fs=1&to=${email}`;
+                } else if (type === 'naver') {
+                    url = `https://mail.naver.com/write/?to=${email}`;
+                }
+                if (url) window.open(url, '_blank');
+            });
+        }
+    </script>
+
+    <!-- [NEW] Mail Options Modal -->
+    <div id="mail-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i data-lucide="mail" style="color: var(--accent-teal)"></i>
+                    <span>이메일 발송 방식 선택</span>
+                </h3>
+                <button class="modal-close-btn" onclick="closeMailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">정책제안서 본문이 매우 길기 때문에, 브라우저/웹메일(지메일 등) 설정에 따라 직접 실행 시 오류가 발생할 수 있습니다. 아래 권장 발송 방식을 선택해 주세요.</p>
+                
+                <div class="modal-options-grid">
+                    <!-- Option 1: Gmail Compose (Recommended) -->
+                    <div class="modal-option-card recommended" onclick="sendMailViaWeb('gmail')">
+                        <div class="option-icon">
+                            <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico" alt="Gmail" style="width: 24px; height: 24px;">
+                        </div>
+                        <div class="option-info">
+                            <div class="option-title">지메일(Gmail)로 발송 <span class="badge-recommended">권장</span></div>
+                            <div class="option-desc">본문이 자동 복사되며, 지메일 작성 창이 새 탭으로 열립니다. 본문 칸에 붙여넣기(Ctrl+V) 하세요.</div>
+                        </div>
+                    </div>
+
+                    <!-- Option 2: Naver Compose -->
+                    <div class="modal-option-card" onclick="sendMailViaWeb('naver')">
+                        <div class="option-icon">
+                            <img src="https://ssl.pstatic.net/static/nid/login/naver_logo.png" alt="Naver" style="width: 24px; height: 24px; object-fit: contain;">
+                        </div>
+                        <div class="option-info">
+                           <div class="option-title">네이버 메일로 발송</div>
+                           <div class="option-desc">본문이 자동 복사되며, 네이버 메일 쓰기 창이 새 탭으로 열립니다. 본문 칸에 붙여넣기(Ctrl+V) 하세요.</div>
+                        </div>
+                    </div>
+
+                    <!-- Option 3: Standard Mailto -->
+                    <div class="modal-option-card" onclick="sendMailViaMailto()">
+                        <div class="option-icon" style="background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <i data-lucide="external-link" size="20" style="color: var(--text-secondary)"></i>
+                        </div>
+                        <div class="option-info">
+                            <div class="option-title">기본 아웃룩/메일 앱 실행</div>
+                            <div class="option-desc">PC의 기본 메일 프로그램(Outlook, Mail 앱 등)을 바로 실행합니다. (본문이 길면 오류가 날 수 있음)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>                 
