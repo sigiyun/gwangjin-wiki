@@ -952,4 +952,16 @@
             // 3. 해시 복구 또는 홈(마스터 허브) 로드
             try {
                 const hash = window.location.hash.replace("#", "");
-       
+                       if (hash && wikiData.some(note => note.id === hash)) {
+                    loadNote(hash);
+                } else {
+                    loadNote("master_hub");
+                }
+            } catch(e) {
+                console.error("콘텐츠 로드 오류:", e);
+                document.getElementById("note-body").innerHTML = "<p style='color:var(--text-secondary);padding:2rem;'>콘텐츠를 불러오는 중 오류가 발생했습니다. 새로고침해 주세요.</p>";
+            }
+        });
+    </script>
+</body>
+</html>
